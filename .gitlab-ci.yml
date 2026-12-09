@@ -1,0 +1,14 @@
+image: mcr.microsoft.com/dotnet/sdk:10.0
+
+stages:
+  - build
+
+build-api:
+  stage: build
+  script:
+    - dotnet restore src/NextTalent.Api/NextTalent.Api.csproj
+    - dotnet build src/NextTalent.Api/NextTalent.Api.csproj --configuration Release --no-restore
+  artifacts:
+    paths:
+      - src/NextTalent.Api/bin/Release/net10.0/
+    expire_in: 7 days
